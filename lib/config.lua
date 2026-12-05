@@ -127,8 +127,6 @@ JH.mod.config_tab = function()
     toggle('Modded Bosses (10 additional bosses)', 'modded_bosses')
     toggle('Serpent tweak (respect hand size)', 'serpent_tweak')
     toggle('Boss Tag tweak (bank a free reroll)', 'boss_tag_tweak')
-    text('Choose individual Bosses in the Modded Bosses tab.')
-    text('Order and All Blinds are Boss Blinds exclude each other.')
     return {
         n = G.UIT.ROOT,
         config = {align = 'cl', padding = 0.15, r = 0.1, colour = G.C.BLACK},
