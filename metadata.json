@@ -1,0 +1,18 @@
+{
+  "id": "JimbosHome",
+  "name": "Jimbo's Home",
+  "display_name": "Jimbo's Home",
+  "author": [
+    "Kars"
+  ],
+  "description": "Stacks boss effects",
+  "prefix": "jh",
+  "main_file": "main.lua",
+  "priority": 10000001,
+  "version": "1.0",
+  "dependencies": [
+    "Steamodded (>=1.0.0~BETA-1620a)"
+  ],
+  "icon_path": "jh_icon.png",
+  "icon_width": 32
+}

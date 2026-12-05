@@ -1,0 +1,22 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+[[patches]]
+[patches.pattern]
+target = "functions/UI_definitions.lua"
+pattern = """
+  blind_choice.animation:define_draw_steps({
+    {shader = 'dissolve', shadow_height = 0.05},
+    {shader = 'dissolve'}
+  })
+"""
+position = "after"
+payload = """
+  if JH and JH.attach_boss_tooltip then
+    JH.attach_boss_tooltip(blind_choice.animation, blind_choice.config, "selection", type)
+  end
+"""
+match_indent = true
+times = 1

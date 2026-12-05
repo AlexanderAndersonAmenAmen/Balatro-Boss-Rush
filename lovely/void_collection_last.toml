@@ -1,0 +1,23 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 10001
+
+# Run after the collection's normal sort, so Void stays last even when
+# Steamodded assigns injection orders or another mod adds later bosses.
+# Preserve every other blind's relative order and gameplay definition.
+[[patches]]
+[patches.pattern]
+target = "functions/UI_definitions.lua"
+pattern = "local blinds_to_be_alerted = {}"
+position = "before"
+match_indent = true
+times = 1
+payload = '''
+for i, blind in ipairs(blind_tab) do
+    if blind.key == 'bl_jh_exhausted' or blind == G.P_BLINDS.bl_jh_exhausted then
+        table.insert(blind_tab, table.remove(blind_tab, i))
+        break
+    end
+end
+'''

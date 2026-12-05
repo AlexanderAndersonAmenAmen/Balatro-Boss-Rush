@@ -1,0 +1,29 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 10000
+
+# Both round-start and round-end must use the encounter slot, not its boss ID.
+[[patches]]
+[patches.pattern]
+target = "functions/state_events.lua"
+pattern = "if G.GAME.round_resets.blind == G.P_BLINDS.bl_small then"
+position = "at"
+match_indent = true
+times = 2
+payload = '''
+if (JH and JH.is_round_slot and JH.is_round_slot('Small')) or
+    (not (JH and JH.is_round_slot) and G.GAME.round_resets.blind == G.P_BLINDS.bl_small) then
+'''
+
+[[patches]]
+[patches.pattern]
+target = "functions/state_events.lua"
+pattern = "elseif G.GAME.round_resets.blind == G.P_BLINDS.bl_big then"
+position = "at"
+match_indent = true
+times = 2
+payload = '''
+elseif (JH and JH.is_round_slot and JH.is_round_slot('Big')) or
+    (not (JH and JH.is_round_slot) and G.GAME.round_resets.blind == G.P_BLINDS.bl_big) then
+'''
